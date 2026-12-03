@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PrivacyAnalyticsToggle from "@/components/analytics/PrivacyAnalyticsToggle";
 import { profile } from "@/data/profile";
+import { storageItems } from "@/data/storageItems";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Bharath Sathiskumar",
@@ -41,7 +42,7 @@ export default function PrivacyPage() {
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-muted">Last updated: July 2026</p>
+          <p className="mt-3 text-sm text-muted">Last updated: December 2026</p>
 
           <p className="mt-8 text-sm leading-7 text-muted">
             This is my personal portfolio site. I try to collect as little
@@ -120,11 +121,62 @@ export default function PrivacyPage() {
             <PrivacyAnalyticsToggle />
           </Section>
 
-          <Section title="3. Who else handles your data">
+          <Section title="3. Cookies and browser storage">
+            <p>
+              This is everything the site stores in your browser. Most of it
+              is local or session storage rather than cookies, but it&apos;s
+              listed here the same way. Vercel Web Analytics doesn&apos;t
+              store anything in your browser. You can change your cookie
+              choices at any time from the cookie banner, and clearing your
+              browser&apos;s site data removes all of these.
+            </p>
+            <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
+              <table className="w-full min-w-[40rem] border-collapse text-left text-xs leading-5">
+                <caption className="sr-only">
+                  Cookies and browser storage used by this site
+                </caption>
+                <thead>
+                  <tr className="border-b border-line text-foreground">
+                    <th scope="col" className="py-2 pr-3 font-semibold">Name</th>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Type</th>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Stored as</th>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Kept for</th>
+                    <th scope="col" className="py-2 font-semibold">Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {storageItems.map((item) => (
+                    <tr key={item.name} className="border-b border-line align-top">
+                      <th scope="row" className="py-2 pr-3 font-normal">
+                        <code className="text-foreground">{item.name}</code>
+                        <span className="block text-muted">{item.setBy}</span>
+                      </th>
+                      <td className="py-2 pr-3">{item.category}</td>
+                      <td className="py-2 pr-3">{item.where}</td>
+                      <td className="py-2 pr-3">{item.kept}</td>
+                      <td className="py-2">{item.purpose}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Section>
+
+          <Section title="4. Who else handles your data">
             <ul className="ml-4 list-disc space-y-2">
               <li>
                 <strong className="text-foreground">Web3Forms</strong> — passes
                 your form submission on to my email inbox.
+              </li>
+              <li>
+                <strong className="text-foreground">Consentin</strong> (Grey
+                Swift Pvt. Ltd.) — runs the cookie banner and records your
+                cookie choices.
+              </li>
+              <li>
+                <strong className="text-foreground">Google</strong> — receives
+                anonymous analytics events through Google Tag Manager, as
+                described above.
               </li>
               <li>
                 <strong className="text-foreground">Vercel</strong> — hosts
@@ -139,7 +191,7 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="4. How long I keep it">
+          <Section title="5. How long I keep it">
             <p>
               Form submissions arrive as emails in my personal inbox and are
               kept only as long as they are relevant to our conversation. You
@@ -147,7 +199,7 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="5. Your rights">
+          <Section title="6. Your rights">
             <p>
               You can ask me to show you what I hold about you, correct it, or
               delete it entirely — just email me and I will action it. If you
@@ -156,7 +208,7 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="6. Contact">
+          <Section title="7. Contact">
             <p>
               Questions about anything on this page? Email me at{" "}
               <a
