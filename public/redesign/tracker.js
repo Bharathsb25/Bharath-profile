@@ -1,9 +1,10 @@
 (function(){
-var VK='analytics_visitor_id',SK='analytics_session',OPT='analytics_opt_out',URL='/api/analytics/collect',IDLE=18e5;
-var q=[],meta,ls,ss,active=0,maxScroll=0,lastIn=Date.now();
+var VK='analytics_visitor_id',SK='analytics_session',CK='analytics_consent',URL='/api/analytics/collect',IDLE=18e5;
+var q=[],meta,ls,ss,booted=0,active=0,maxScroll=0,lastIn=Date.now();
 try{ls=localStorage}catch(e){}try{ss=sessionStorage}catch(e){}
 function uuid(){return crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c=='x'?r:r&3|8).toString(16)})}
-function allowed(){return navigator.doNotTrack!=='1'&&!(ls&&ls.getItem(OPT)==='true')}
+// Opt-in: nothing is stored or sent until the visitor accepts (same key as src/lib/analytics/consent.ts).
+function allowed(){return navigator.doNotTrack!=='1'&&!!ls&&ls.getItem(CK)==='granted'}
 function visitor(){if(!ls)return uuid();var v=ls.getItem(VK);if(!v){v=uuid();ls.setItem(VK,v)}return v}
 function session(){var now=Date.now(),r=ss&&ss.getItem(SK);if(r){try{var p=JSON.parse(r);if(now-p.lastActivity<IDLE){ss.setItem(SK,JSON.stringify({id:p.id,lastActivity:now}));return{id:p.id,isNew:false}}}catch(e){}}
 var id=uuid();if(ss)ss.setItem(SK,JSON.stringify({id:id,lastActivity:now}));return{id:id,isNew:true}}
@@ -20,8 +21,8 @@ function flush(beacon){try{if(!allowed()){q=[];return}if(!q.length)return;
 var body=JSON.stringify({visitor_id:visitor(),session_id:session().id,session:meta,events:q.slice(0,25)});q=q.slice(25);meta=undefined;
 if(beacon&&navigator.sendBeacon){navigator.sendBeacon(URL,new Blob([body],{type:'application/json'}));return}
 fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){})}catch(x){}}
-var s=session();if(s.isNew){meta=sessMeta();track('session_start')}
-track('page_view');
+function boot(){if(booted||!allowed())return;booted=1;var s=session();if(s.isNew){meta=sessMeta();track('session_start')}track('page_view')}
+boot();addEventListener('analytics-consent-change',boot);
 setInterval(flush,5000);
 ['mousemove','keydown','touchstart','click'].forEach(function(t){addEventListener(t,function(){lastIn=Date.now()},{passive:true})});
 addEventListener('scroll',function(){lastIn=Date.now();var d=document.documentElement,t=d.scrollHeight-d.clientHeight;maxScroll=Math.max(maxScroll,t<=0?100:Math.max(0,Math.min(100,Math.round(scrollY/t*100))))},{passive:true});

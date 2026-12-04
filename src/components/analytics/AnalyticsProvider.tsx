@@ -7,7 +7,6 @@ import { useEngagement } from "@/lib/analytics/useEngagement";
 import { useSectionObserver } from "@/lib/analytics/useSectionObserver";
 import { useRouteTracking } from "@/lib/analytics/useRouteTracking";
 import type { EventName } from "@/lib/analytics/types";
-import ConsentBanner from "./ConsentBanner";
 
 /**
  * Delegated click listener for the `data-track-*` attribute convention —
@@ -54,16 +53,14 @@ function Tracking() {
 
 /**
  * Mounted once in the root layout. Purely side-effecting (no context, no
- * visible output besides the consent banner) so it never changes how the
- * rest of the page renders or hydrates.
+ * visible output) so it never changes how the rest of the page renders or
+ * hydrates. The consent banner is public/redesign/consent.js, shared with
+ * the static pages.
  */
 export default function AnalyticsProvider() {
   return (
-    <>
-      <Suspense fallback={null}>
-        <Tracking />
-      </Suspense>
-      <ConsentBanner />
-    </>
+    <Suspense fallback={null}>
+      <Tracking />
+    </Suspense>
   );
 }

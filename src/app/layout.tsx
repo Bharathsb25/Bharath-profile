@@ -143,6 +143,9 @@ export default function RootLayout({
         <ChatWidget />
         <Analytics />
         <AnalyticsProvider />
+        {/* Analytics consent banner, shared with the static homepage. Runs
+            before Tag Manager so Google's consent starts as denied. */}
+        <Script src="/redesign/consent.js" strategy="beforeInteractive" />
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} />
         {/* Multilingual welcome splash, shared with the static homepage. */}
         <Script src="/redesign/welcome.js" strategy="beforeInteractive" />

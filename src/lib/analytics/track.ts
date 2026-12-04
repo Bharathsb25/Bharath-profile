@@ -1,6 +1,6 @@
 "use client";
 
-import { trackingAllowed } from "./consent.ts";
+import { CONSENT_EVENT, trackingAllowed } from "./consent.ts";
 import { pushToDataLayer } from "./gtm.ts";
 import type { AnalyticsEvent, EventName, SessionMeta } from "./types.ts";
 
@@ -128,14 +128,23 @@ function buildSessionMeta(): SessionMeta {
   };
 }
 
-class AnalyticsClient {
+export class AnalyticsClient {
   private queue: AnalyticsEvent[] = [];
   private pendingSessionMeta: SessionMeta | undefined;
   private flushTimer: ReturnType<typeof setInterval> | null = null;
   private started = false;
+  private waitingForConsent = false;
 
+  /** Begins tracking, or waits until the visitor accepts analytics. Nothing is stored before then. */
   start() {
     if (this.started || typeof window === "undefined") return;
+    if (!trackingAllowed()) {
+      if (!this.waitingForConsent) {
+        this.waitingForConsent = true;
+        window.addEventListener(CONSENT_EVENT, () => this.start());
+      }
+      return;
+    }
     this.started = true;
 
     const { isNew } = getOrRotateSession();

@@ -77,6 +77,14 @@ export default function PrivacyPage() {
               This helps me understand what&apos;s useful and what to improve.
             </p>
             <p>
+              <strong className="text-foreground">
+                It only runs if you accept it.
+              </strong>{" "}
+              Until you choose Accept on the banner (or turn it on below),
+              nothing is recorded and no analytics ID is stored in your
+              browser. If you decline, you won&apos;t be asked again.
+            </p>
+            <p>
               It&apos;s built to collect as little as possible:
             </p>
             <ul className="ml-4 list-disc space-y-2">
@@ -115,8 +123,9 @@ export default function PrivacyPage() {
               practices. It receives the same anonymous events described
               above (pages viewed, sections, button/link clicks, downloads,
               form outcomes) — never raw form contents, passwords, or your
-              IP address. Turning off analytics above (the toggle below)
-              also stops these events from reaching Google.
+              IP address. Google&apos;s consent settings start as
+              &quot;denied&quot; and only change if you accept analytics, and
+              advertising storage stays denied either way.
             </p>
             <PrivacyAnalyticsToggle />
           </Section>

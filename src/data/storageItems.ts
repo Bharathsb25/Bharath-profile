@@ -58,20 +58,12 @@ export const storageItems: StorageItem[] = [
     purpose: "Stops the welcome popup from showing on every page.",
   },
   {
-    name: "analytics_opt_out",
+    name: "analytics_consent",
     setBy: SITE,
     category: "Necessary",
     where: "Local storage",
     kept: "Until you clear it",
-    purpose: "Remembers that you turned analytics off.",
-  },
-  {
-    name: "analytics_consent_seen",
-    setBy: SITE,
-    category: "Necessary",
-    where: "Local storage",
-    kept: "Until you clear it",
-    purpose: "Remembers that you've seen the analytics notice.",
+    purpose: "Remembers whether you accepted or declined analytics, so you're only asked once.",
   },
   {
     name: "analytics_visitor_id",
@@ -79,7 +71,7 @@ export const storageItems: StorageItem[] = [
     category: "Analytics",
     where: "Local storage",
     kept: "Until you clear it (data linked to it is deleted after ~400 days)",
-    purpose: "A random ID used to count returning visitors. It holds no name, email or account.",
+    purpose: "A random ID used to count returning visitors. It holds no name, email or account. Only set if you accept analytics.",
   },
   {
     name: "analytics_session",
@@ -87,7 +79,7 @@ export const storageItems: StorageItem[] = [
     category: "Analytics",
     where: "Session storage",
     kept: "Until you close the tab (renews after 30 minutes idle)",
-    purpose: "Groups the pages you view in one visit.",
+    purpose: "Groups the pages you view in one visit. Only set if you accept analytics.",
   },
   {
     name: "_ga, _ga_*",
@@ -95,6 +87,6 @@ export const storageItems: StorageItem[] = [
     category: "Analytics",
     where: "Cookie",
     kept: "Up to 2 years",
-    purpose: "Google Analytics visitor and session IDs. Only set if GA4 loads.",
+    purpose: "Google Analytics visitor and session IDs. Only set if GA4 is turned on and you accept analytics.",
   },
 ];
